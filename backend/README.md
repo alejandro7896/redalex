@@ -1,47 +1,75 @@
 # Backend de Red Alex
 
-## Desarrollo local
+Backend Flask para la landing pública, administración de nodos y recepción de telemetría.
+
+## Estado
+
+Implementado:
+
+- landing pública en `/`;
+- dashboard administrativo en `/admin/login`;
+- alta y revocación de nodos;
+- generación de API keys almacenadas con hash;
+- protección CSRF para formularios del dashboard;
+- modelos `Node` y `Reading`;
+- recepción autenticada en `POST /api/v1/readings`;
+- almacenamiento SQLite mediante Flask-SQLAlchemy;
+- health check en `GET /api/v1/health`;
+- tests de health, dashboard, autenticación y telemetría.
+
+## Desarrollo local en Windows
 
 ```powershell
-.\.venv\Scripts\Activate.ps1
+cd backend
+& .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+$env:ADMIN_USERNAME = "admin"
 $env:ADMIN_PASSWORD = "elige-una-clave-local"
-python run.py
+& .\.venv\Scripts\python.exe run.py
 ```
 
-Dashboard: `http://127.0.0.1:5000/admin/login`
+URLs:
 
-## Configuración de producción
+- `http://127.0.0.1:5000/`
+- `http://127.0.0.1:5000/admin/login`
+- `http://127.0.0.1:5000/api/v1/health`
 
-Genera un hash de contraseña y configura las variables en el entorno del proceso (o en el `.env` ignorado por Git):
+## Producción
 
-```powershell
-python -c "from werkzeug.security import generate_password_hash; print(generate_password_hash('CAMBIA_ESTA_CLAVE'))"
-```
-
-Variables requeridas:
+Configura estas variables en el entorno del proceso o en el `.env` ignorado por Git:
 
 ```env
 ENVIRONMENT=production
 SECRET_KEY=<secreto-largo-y-aleatorio>
 DATABASE_URL=sqlite:///redalex.db
 ADMIN_USERNAME=admin
-ADMIN_PASSWORD_HASH=<hash-generado>
+ADMIN_PASSWORD_HASH=<hash-de-werkzeug>
 SESSION_COOKIE_SECURE=true
 ```
 
-En producción sirve `run:app` con un servidor WSGI detrás de HTTPS y configura respaldos de la base de datos. No uses `python run.py` como servidor público.
+Genera el hash con:
 
-## Alta y telemetría
+```powershell
+python -c "from werkzeug.security import generate_password_hash; print(generate_password_hash('CAMBIA_ESTA_CLAVE'))"
+```
 
-1. Entra al dashboard y crea un nodo con su `Node ID`.
-2. Copia la API key; se muestra una sola vez.
-3. Envía lecturas con `Authorization: Bearer <API_KEY>`:
+En Windows puedes usar Waitress:
+
+```powershell
+python -m pip install waitress
+waitress-serve --listen=127.0.0.1:8000 run:app
+```
+
+En un servidor público usa HTTPS mediante un reverse proxy, configura respaldos de la base de datos y no uses el servidor de desarrollo de Flask.
+
+## API de lecturas
 
 ```http
 POST /api/v1/readings
-Content-Type: application/json
 Authorization: Bearer rax_...
+Content-Type: application/json
 ```
+
+Payload aceptado:
 
 ```json
 {
@@ -54,10 +82,12 @@ Authorization: Bearer rax_...
 }
 ```
 
-La API identifica el nodo por la key, no por un `node_id` enviado por el dispositivo. Las keys se almacenan hasheadas y pueden revocarse desde el dashboard.
+Debe existir al menos una medición numérica. `measured_at` es opcional; si falta, el backend usa la hora de recepción. Las API keys inválidas o revocadas reciben `401`.
 
 ## Validación
 
 ```powershell
-python -m unittest discover -s tests -v
+& .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
+
+La base se crea automáticamente con `db.create_all()` en esta fase inicial. Antes de evolucionar el esquema en producción se deben agregar migraciones.
