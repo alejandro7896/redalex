@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Red Alex{% endblock %}</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; }
+    body { max-width: 1050px; margin: 0 auto; padding: 2rem; background: #101418; color: #e7edf2; }
+    a { color: #71c7ec; } nav { display:flex; justify-content:space-between; align-items:center; margin-bottom:2rem; }
+    .card { background:#192027; border:1px solid #2d3b45; border-radius:12px; padding:1.25rem; margin-bottom:1rem; }
+    input { display:block; width:100%; box-sizing:border-box; padding:.7rem; margin:.35rem 0 1rem; border:1px solid #485966; border-radius:6px; background:#0e1317; color:inherit; }
+    button, .button { border:0; border-radius:6px; padding:.65rem 1rem; background:#2e9cca; color:#061017; font-weight:700; cursor:pointer; text-decoration:none; display:inline-block; }
+    button.danger { background:#d96459; } table { width:100%; border-collapse:collapse; } th, td { text-align:left; padding:.7rem; border-bottom:1px solid #2d3b45; }
+    .muted { color:#9aaab5; } .error { color:#ff9c93; } .success { color:#93e6a7; } code { overflow-wrap:anywhere; }
+  </style>
+</head>
+<body>
+  <nav><strong>Red Alex</strong>{% if session.get('admin_authenticated') %}<form method="post" action="{{ url_for('admin.logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button>Salir</button></form>{% endif %}</nav>
+  {% with messages = get_flashed_messages(with_categories=true) %}{% for category, message in messages %}<p class="{{ category }}">{{ message }}</p>{% endfor %}{% endwith %}
+  {% block content %}{% endblock %}
+</body>
+</html>

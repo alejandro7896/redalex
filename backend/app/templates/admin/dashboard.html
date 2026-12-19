@@ -1,0 +1,17 @@
+{% extends "admin/base.html" %}
+{% block title %}Dashboard · Red Alex{% endblock %}
+{% block content %}
+<div style="display:flex;gap:1rem;flex-wrap:wrap">
+  <div class="card"><div class="muted">Nodos</div><strong>{{ nodes|length }}</strong></div>
+  <div class="card"><div class="muted">Lecturas</div><strong>{{ total_readings }}</strong></div>
+</div>
+<p><a class="button" href="{{ url_for('admin.create_node') }}">Dar de alta nodo</a></p>
+<div class="card"><h2>Nodos registrados</h2>
+{% if nodes %}<table><thead><tr><th>Node ID</th><th>Nombre</th><th>API key</th><th>Estado</th><th>Última lectura</th><th></th></tr></thead><tbody>
+{% for node in nodes %}<tr><td>{{ node.node_id }}</td><td>{{ node.name }}</td><td><code>{{ node.api_key_prefix }}…</code></td><td>{{ 'Activo' if node.active else 'Revocado' }}</td><td>{{ node.last_seen_at or 'Nunca' }}</td><td>{% if node.active %}<form method="post" action="{{ url_for('admin.revoke_node', node_pk=node.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="danger" onclick="return confirm('¿Revocar este nodo?')">Revocar</button></form>{% endif %}</td></tr>{% endfor %}
+</tbody></table>{% else %}<p class="muted">Todavía no hay nodos.</p>{% endif %}</div>
+<div class="card"><h2>Últimas lecturas</h2>
+{% if recent_readings %}<table><thead><tr><th>Recibida</th><th>Nodo</th><th>Temperatura</th><th>Humedad</th><th>Presión</th><th>Batería</th></tr></thead><tbody>
+{% for reading in recent_readings %}<tr><td>{{ reading.received_at }}</td><td>{{ reading.node.node_id }}</td><td>{{ reading.temperature if reading.temperature is not none else '—' }}</td><td>{{ reading.humidity if reading.humidity is not none else '—' }}</td><td>{{ reading.pressure if reading.pressure is not none else '—' }}</td><td>{{ reading.battery_voltage if reading.battery_voltage is not none else '—' }}</td></tr>{% endfor %}
+</tbody></table>{% else %}<p class="muted">Todavía no hay lecturas.</p>{% endif %}</div>
+{% endblock %}

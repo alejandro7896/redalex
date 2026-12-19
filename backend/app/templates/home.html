@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Red Alex · Red ambiental abierta{% endblock %}
+{% block description %}Red Alex conecta nodos ambientales reales para observar el mundo físico, nodo por nodo.{% endblock %}
+
+{% block content %}
+<section class="ra-hero ra-home-hero" aria-labelledby="hero-title">
+    <div class="ra-home-hero-grid">
+        <div class="ra-hero-copy">
+            <p class="ra-eyebrow"><span class="ra-status-dot ra-online" aria-hidden="true"></span> Infraestructura ambiental abierta</p>
+            <h1 id="hero-title" class="ra-hero-title">El mundo físico, conectado nodo por nodo.</h1>
+            <p class="ra-lead">Red Alex es una red IoT experimental para recopilar, transmitir y entender datos ambientales desde dispositivos reales.</p>
+            <div class="ra-hero-actions">
+                <a class="ra-btn ra-btn-primary" href="https://github.com/alejandro7896/redalex">Ver el proyecto en GitHub <span aria-hidden="true">↗</span></a>
+                <a class="ra-btn" href="https://github.com/alejandro7896/redalex/blob/main/docs/architecture.md">Leer la arquitectura <span aria-hidden="true">↗</span></a>
+            </div>
+        </div>
+
+        <div class="ra-network-visual" aria-label="Visualización de la red Red Alex">
+            <div class="ra-network-orbit ra-network-orbit-wide"></div>
+            <div class="ra-network-orbit ra-network-orbit-small"></div>
+            <div class="ra-network-line ra-network-line-one"></div>
+            <div class="ra-network-line ra-network-line-two"></div>
+            <div class="ra-network-node ra-network-node-core"><span class="ra-network-node-pulse"></span><span class="ra-network-node-label">API</span></div>
+            <div class="ra-network-node ra-network-node-one"><span class="ra-network-node-pulse"></span><span class="ra-network-node-label">RA-001</span></div>
+            <div class="ra-network-node ra-network-node-two"><span class="ra-network-node-pulse"></span><span class="ra-network-node-label">DATA</span></div>
+            <p class="ra-network-caption ra-mono">WIFI / HTTPS / TELEMETRÍA</p>
+        </div>
+    </div>
+</section>
+
+<section id="network" class="ra-section ra-home-section" aria-labelledby="network-title">
+    <div class="ra-section-heading">
+        <div>
+            <p class="ra-eyebrow">Estado actual</p>
+            <h2 id="network-title" class="ra-heading">La red está empezando.</h2>
+        </div>
+        <span class="ra-badge {% if network_status == 'online' %}ra-online{% elif network_status == 'standby' %}ra-warning{% else %}ra-experimental{% endif %}"><span class="ra-status-dot" aria-hidden="true"></span>{% if network_status == 'online' %}ONLINE{% elif network_status == 'standby' %}STANDBY{% else %}EXPERIMENTAL{% endif %}</span>
+    </div>
+    <div class="ra-grid ra-grid-3 ra-home-metrics">
+        <article class="ra-card ra-metric"><div class="ra-metric-label">NODOS ACTIVOS</div><p class="ra-metric-value">{{ active_nodes }} <span class="ra-metric-unit">nodos</span></p><p class="ra-metric-meta">{{ online_nodes }} con actividad reciente</p></article>
+        <article class="ra-card ra-metric"><div class="ra-metric-label">LECTURAS RECIBIDAS</div><p class="ra-metric-value">{{ total_readings }} <span class="ra-metric-unit">datos</span></p><p class="ra-metric-meta">Telemetría almacenada por la API</p></article>
+        <article class="ra-card ra-metric"><div class="ra-metric-label">TRANSPORTE</div><p class="ra-metric-value ra-metric-value-text">WiFi <span class="ra-metric-unit">/ HTTPS</span></p><p class="ra-metric-meta">LoRa llegará después de validar la red WiFi</p></article>
+    </div>
+</section>
+
+<section id="node" class="ra-section ra-home-section" aria-labelledby="node-title">
+    <div class="ra-home-node-card ra-card">
+        <div class="ra-home-node-copy">
+            <p class="ra-eyebrow">Primer nodo</p>
+            <h2 id="node-title" class="ra-heading"><span class="ra-node-id">RA-GDL-001</span></h2>
+            <p class="ra-lead">El primer punto de la red vive en Guadalajara. Un ESP32-C3 observa temperatura, humedad, presión atmosférica y, cuando está disponible, el voltaje de su batería.</p>
+            <div class="ra-home-node-meta"><span class="ra-badge ra-experimental"><span class="ra-status-dot" aria-hidden="true"></span>ESP32-C3</span><span class="ra-badge">DHT22 + BMP280</span><span class="ra-badge">FIRMWARE 0.1.0</span></div>
+        </div>
+        <div class="ra-home-node-readout">
+            <div class="ra-home-readout-header"><span class="ra-mono">ÚLTIMA LECTURA</span><span class="ra-muted">{% if latest_reading %}recibida{% else %}sin datos{% endif %}</span></div>
+            {% if latest_reading %}<div class="ra-home-readout-grid"><div><span class="ra-metric-label">TEMP.</span><strong>{{ latest_reading.temperature if latest_reading.temperature is not none else "—" }}<small> °C</small></strong></div><div><span class="ra-metric-label">HUMEDAD</span><strong>{{ latest_reading.humidity if latest_reading.humidity is not none else "—" }}<small> %</small></strong></div><div><span class="ra-metric-label">PRESIÓN</span><strong>{{ latest_reading.pressure if latest_reading.pressure is not none else "—" }}<small> hPa</small></strong></div></div>{% else %}<p class="ra-muted">El nodo está preparado para comenzar a transmitir.</p>{% endif %}
+        </div>
+    </div>
+</section>
+
+<section class="ra-section ra-home-cta" aria-labelledby="cta-title"><p class="ra-eyebrow">Construcción abierta</p><h2 id="cta-title" class="ra-heading">Primero un nodo confiable. Después, una red.</h2><p class="ra-muted">El hardware, el firmware y la arquitectura evolucionan públicamente.</p><a class="ra-btn ra-btn-primary" href="https://github.com/alejandro7896/redalex">Explorar Red Alex <span aria-hidden="true">↗</span></a></section>
+{% endblock %}

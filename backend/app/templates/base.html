@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>{% block title %}Red Alex{% endblock %}</title>
+    <meta name="description" content="{% block description %}Red Alex — Red IoT distribuida y abierta.{% endblock %}">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/redalex.css') }}">
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <nav class="ra-nav">
+        <div class="ra-container ra-nav-inner">
+            <a class="ra-brand" href="/">
+                <span class="ra-brand-mark" aria-hidden="true"></span>
+                <span>RED ALEX</span>
+            </a>
+
+            <div class="ra-nav-links" aria-label="Navegación principal">
+                <a href="/#network">La red</a>
+                <a href="/#node" class="ra-hide-mobile">RA-GDL-001</a>
+                <a href="https://github.com/alejandro7896/redalex/blob/main/docs/architecture.md" class="ra-hide-mobile">Docs</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="ra-main">
+        <div class="ra-container">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <footer class="ra-footer">
+        <div class="ra-container ra-footer-inner">
+            <span>Red Alex · Guadalajara, México</span>
+            <span class="ra-mono">Construyendo la red, nodo por nodo.</span>
+        </div>
+    </footer>
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>

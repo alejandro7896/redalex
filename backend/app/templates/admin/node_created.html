@@ -1,0 +1,3 @@
+{% extends "admin/base.html" %}
+{% block title %}Nodo creado · Red Alex{% endblock %}
+{% block content %}<div class="card"><h1>Nodo creado</h1><p>Guarda esta API key ahora. Por seguridad no se mostrará otra vez:</p><p><code>{{ raw_key }}</code></p><p>En el firmware usa:</p><pre>Authorization: Bearer {{ raw_key }}</pre><a class="button" href="{{ url_for('admin.dashboard') }}">Volver al dashboard</a></div>{% endblock %}

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Red Alex — Design Preview</title>
+<link rel="stylesheet" href="../backend/app/static/css/redalex.css">
+</head>
+<body>
+<nav class="ra-nav">
+  <div class="ra-container ra-nav-inner">
+    <a class="ra-brand" href="#">
+      <span class="ra-brand-mark" aria-hidden="true"></span>
+      <span>RED ALEX</span>
+    </a>
+    <div class="ra-nav-links">
+      <a href="#" aria-current="page">Nodos</a>
+      <a href="#">La red</a>
+      <a href="#">Docs</a>
+    </div>
+  </div>
+</nav>
+
+<main class="ra-main">
+  <div class="ra-container">
+    <section class="ra-hero">
+      <div class="ra-hero-copy">
+        <p class="ra-eyebrow">Open IoT Network · Guadalajara</p>
+        <h1 class="ra-hero-title">El mundo físico, conectado.</h1>
+        <p class="ra-lead">
+          Red Alex es una red IoT distribuida y abierta para recopilar,
+          transmitir y visualizar datos ambientales mediante nodos reales.
+        </p>
+        <div class="ra-hero-actions">
+          <a class="ra-btn ra-btn-primary" href="#">Explorar la red</a>
+          <a class="ra-btn" href="#">Ver en GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="ra-section">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1.5rem;flex-wrap:wrap;">
+        <div>
+          <p class="ra-eyebrow">Telemetría</p>
+          <h2 class="ra-heading">RA-GDL-001</h2>
+        </div>
+        <span class="ra-badge ra-online"><span class="ra-status-dot"></span> Online</span>
+      </div>
+
+      <div class="ra-grid ra-grid-4">
+        <article class="ra-card ra-metric">
+          <div class="ra-metric-label">Temperatura</div>
+          <p class="ra-metric-value">24.8 <span class="ra-metric-unit">°C</span></p>
+          <div class="ra-metric-meta">Actualizado hace 2 min</div>
+        </article>
+
+        <article class="ra-card ra-metric">
+          <div class="ra-metric-label">Humedad</div>
+          <p class="ra-metric-value">52 <span class="ra-metric-unit">%</span></p>
+          <div class="ra-metric-meta">DHT22</div>
+        </article>
+
+        <article class="ra-card ra-metric">
+          <div class="ra-metric-label">Presión</div>
+          <p class="ra-metric-value">842.7 <span class="ra-metric-unit">hPa</span></p>
+          <div class="ra-metric-meta">BMP280</div>
+        </article>
+
+        <article class="ra-card ra-metric">
+          <div class="ra-metric-label">Batería</div>
+          <p class="ra-metric-value">4.06 <span class="ra-metric-unit">V</span></p>
+          <div class="ra-metric-meta">Nodo estable</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="ra-section">
+      <p class="ra-eyebrow">Estado de la red</p>
+      <h2 class="ra-heading" style="margin-bottom:1.5rem;">Nodos recientes</h2>
+
+      <div class="ra-table-wrap">
+        <table class="ra-table">
+          <thead>
+            <tr>
+              <th>Nodo</th>
+              <th>Estado</th>
+              <th>Ubicación</th>
+              <th>Firmware</th>
+              <th>Última lectura</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="ra-node-id">RA-GDL-001</span></td>
+              <td><span class="ra-badge ra-online"><span class="ra-status-dot"></span> Online</span></td>
+              <td>Guadalajara, Jal.</td>
+              <td class="ra-mono">0.1.0</td>
+              <td>hace 2 min</td>
+            </tr>
+            <tr>
+              <td><span class="ra-node-id">RA-GDL-002</span></td>
+              <td><span class="ra-badge ra-experimental"><span class="ra-status-dot"></span> Planeado</span></td>
+              <td>—</td>
+              <td class="ra-mono">—</td>
+              <td>—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="ra-footer">
+  <div class="ra-container ra-footer-inner">
+    <span>Red Alex · Guadalajara, México</span>
+    <span class="ra-mono">Construyendo la red, nodo por nodo.</span>
+  </div>
+</footer>
+</body>
+</html>
